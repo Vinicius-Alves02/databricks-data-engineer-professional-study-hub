@@ -1,0 +1,95 @@
+# COURSE_MAPPING — curso Udemy informado pelo usuário (trilha complementar).
+# Os títulos das aulas vêm do inventário do Agent Commander (seção 4.1). Os blocos A–H são
+# organização temática de trabalho, NÃO os títulos originais das 12 seções do curso.
+name: "Databricks Certified Data Engineer Professional (Udemy)"
+url: "https://www.udemy.com/course/databricks-certified-data-engineer-professional/"
+size: "≈ 6h07min · 12 seções · 89 aulas (informado pelo usuário)"
+role: "Trilha didática e simulados. O Exam Guide oficial define o escopo; a documentação oficial define a verdade técnica."
+intro: "Mapeamento de cada assunto do curso para os domínios oficiais e para os tópicos do Study Hub que aprofundam o tema. Use em paralelo às aulas: assista, depois leia o tópico correspondente."
+disclaimer: "Os blocos A–H agrupam assuntos por tema e preservam a ordem informada, mas não reproduzem os títulos das 12 seções originais. Uma aula pode contribuir para vários objetivos; nenhuma aula é declarada como cobertura completa de um objetivo sem evidência."
+blocks:
+  - title: "Bloco A — Ingestão e processamento incremental"
+    lessons:
+      - {title: "Course Overview · New Exam Version · Course Materials", domains: [0], topics: [], note: "Contexto. Para a versão vigente do exame, ver Exam Blueprint."}
+      - {title: "Scenario Walkthrough", domains: [0], topics: [ref-medallion]}
+      - {title: "Bronze Ingestion Patterns", domains: [2], topics: [d2-formats-sources, ref-medallion]}
+      - {title: "Multiplex Bronze", domains: [2], topics: [d2-formats-sources], note: "Complementar: padrão útil, não citado explicitamente no guia."}
+      - {title: "Auto Loader for Reliable Ingestion", domains: [1, 2], topics: [d2-auto-loader, d1-lakeflow-pipelines]}
+      - {title: "Streaming from Multiplex Bronze", domains: [1, 2], topics: [d2-formats-sources, d1-streaming-stateful]}
+      - {title: "Quality Enforcement", domains: [3], topics: [d3-expectations]}
+      - {title: "Streaming Deduplication · dropDuplicatesWithinWatermark", domains: [1], topics: [d1-streaming-stateful]}
+  - title: "Bloco B — Modelagem, CDC e processamento avançado"
+    lessons:
+      - {title: "Slowly Changing Dimensions · Type 2 SCD", domains: [1, 9], topics: [d1-auto-cdc-scd, d9-dimensional]}
+      - {title: "Change Data Capture · Processing CDC Feed", domains: [1, 2], topics: [d1-auto-cdc-scd, d2-cdc-incremental]}
+      - {title: "Window Functions · Window Frames", domains: [3], topics: [d3-windows-joins]}
+      - {title: "VARIANT Data Type", domains: [3], topics: [d3-variant]}
+      - {title: "Delta Lake CDF", domains: [5], topics: [d5-cdf]}
+      - {title: "Stream-Stream Joins · Stream-Static Join", domains: [1], topics: [d1-streaming-stateful]}
+      - {title: "Custom Stateful Processing", domains: [1], topics: [d1-streaming-stateful], note: "Complementar em profundidade (transformWithState)."}
+      - {title: "Materialized Gold Tables", domains: [1, 9], topics: [d1-st-vs-mv, d9-dimensional]}
+  - title: "Bloco C — Delta Lake e otimização"
+    lessons:
+      - {title: "Partitioning Delta Lake Tables", domains: [5, 9], topics: [d5-layout-clustering, d9-layout]}
+      - {title: "Optimizing Data File Layout · Force Reclustering", domains: [5], topics: [d5-layout-clustering]}
+      - {title: "Predictive Optimization", domains: [5], topics: [d5-managed-po]}
+      - {title: "Delta Lake Transaction Log", domains: [0], topics: [ref-delta-lake]}
+      - {title: "Auto Optimize", domains: [5], topics: [d5-layout-clustering]}
+      - {title: "Deletion Vectors", domains: [5], topics: [d5-deletion-vectors]}
+      - {title: "PySpark UDFs · Pandas UDFs on Groups", domains: [1], topics: [d1-udfs]}
+      - {title: "Disk Caching", domains: [5], topics: [d5-disk-cache]}
+  - title: "Bloco D — Orquestração e pipelines"
+    lessons:
+      - {title: "Lakeflow Jobs · Advanced Jobs Configurations", domains: [1], topics: [d1-lakeflow-jobs, d1-compute]}
+      - {title: "Job Notifications", domains: [4], topics: [d4-jobs-monitoring, d4-alerts]}
+      - {title: "Troubleshooting Jobs Failures", domains: [8], topics: [d8-repair-runs, d8-troubleshooting]}
+      - {title: "Propagating Deletes", domains: [5, 6], topics: [d5-cdf, d6-purging]}
+      - {title: "Lakeflow Spark Declarative Pipelines", domains: [1], topics: [d1-lakeflow-pipelines, d1-streaming-vs-pipelines]}
+      - {title: "Data Quality Expectations", domains: [3], topics: [d3-expectations]}
+      - {title: "AUTO CDC APIs", domains: [1], topics: [d1-auto-cdc-scd]}
+      - {title: "Incremental Refresh for Materialized Views", domains: [1, 9], topics: [d1-st-vs-mv]}
+      - {title: "Query Profile", domains: [5, 8], topics: [d5-query-profile]}
+      - {title: "Orchestrating Lakeflow Pipelines", domains: [1], topics: [d1-lakeflow-jobs]}
+  - title: "Bloco E — Automação e desenvolvimento"
+    lessons:
+      - {title: "Databricks Asset Bundles · DAB Important Commands", domains: [1, 8], topics: [d1-python-projects, d8-bundles-deploy], note: "Nome atual: Declarative Automation Bundles."}
+      - {title: "Relative Imports", domains: [1], topics: [d1-python-projects]}
+      - {title: "Installing Wheels from UC Volumes", domains: [1], topics: [d1-python-projects]}
+      - {title: "REST API · Pipelines REST API", domains: [4], topics: [d4-api-monitoring]}
+      - {title: "Databricks CLI · Databricks CLI for Git Folders", domains: [4, 8], topics: [d4-api-monitoring, d8-git-cicd]}
+  - title: "Bloco F — Unity Catalog, segurança e compartilhamento"
+    lessons:
+      - {title: "Unity Catalog", domains: [6, 7], topics: [ref-platform, d6-least-privilege]}
+      - {title: "Managing Comments", domains: [7], topics: [d7-tags-comments]}
+      - {title: "Managing Alerts", domains: [4], topics: [d4-alerts]}
+      - {title: "System Tables Permissions · Compute System Tables", domains: [4], topics: [d4-system-tables]}
+      - {title: "Python UDFs in Unity Catalog", domains: [1], topics: [d1-udfs]}
+      - {title: "PII Data Security", domains: [6], topics: [d6-anonymization, d6-pii-pipelines]}
+      - {title: "Fine-Grained Access Control", domains: [6], topics: [d6-abac]}
+      - {title: "Privilege Inheritance", domains: [7], topics: [d7-inheritance]}
+      - {title: "Delta Sharing · OpenSharing · Databricks Clean Rooms", domains: [2], topics: [d2-sharing]}
+      - {title: "Lakehouse Federation · Lakehouse Federation SQL Syntax", domains: [2], topics: [d2-federation]}
+  - title: "Bloco G — Testes e operação"
+    lessons:
+      - {title: "Data Pipeline Testing · Developing Unit Tests · Organizing Transformations for Testing", domains: [1], topics: [d1-testing]}
+      - {title: "Debugging Code in Databricks Notebooks", domains: [1, 8], topics: [d1-testing, d8-troubleshooting]}
+      - {title: "Cluster Best Practices · Cluster Monitoring", domains: [1, 8], topics: [d1-compute, d8-troubleshooting]}
+  - title: "Bloco H — Encerramento"
+    lessons:
+      - {title: "Data Manipulation with AI", domains: [3], topics: [d3-ai-functions]}
+      - {title: "Certification Overview · Important Update: New Exam Version Release", domains: [0], topics: [], note: "Ver Exam Blueprint (guia de 9 out. 2026)."}
+gaps:
+  - {obj: "1.2", text: "Troubleshooting de dependências em serverless/pipelines/bundles aparece só indiretamente (wheels em Volumes).", topic: d1-python-projects}
+  - {obj: "1.9", text: "If/Else e For Each em Lakeflow Jobs — sem aula dedicada identificável na ementa.", topic: d1-lakeflow-jobs}
+  - {obj: "1.10", text: "Serverless environments, high-memory tasks e performance mode.", topic: d1-compute}
+  - {obj: "2.2", text: "CDC com destino Iceberg.", topic: d2-cdc-incremental}
+  - {obj: "2.3", text: "Lakeflow Connect para SQL Server, MySQL e PostgreSQL.", topic: d2-lakeflow-connect}
+  - {obj: "3.3", text: "ai_query em pipelines (a aula 'Data Manipulation with AI' é de encerramento; profundidade a confirmar).", topic: d3-ai-functions}
+  - {obj: "4.3", text: "Event log de pipelines como fonte de saúde e qualidade.", topic: d4-event-logs}
+  - {obj: "4.4", text: "Alertas para custo, saúde de queries, segurança, AI agents e branching de jobs.", topic: d4-alerts}
+  - {obj: "6.2", text: "ABAC com governed tags e CREATE POLICY.", topic: d6-abac}
+  - {obj: "6.3", text: "Anonimização vs pseudonimização (técnicas).", topic: d6-anonymization}
+  - {obj: "6.5", text: "Expurgo para retenção (VACUUM, retenção de histórico, CDF).", topic: d6-purging}
+  - {obj: "8.4", text: "CI/CD baseado em Git com Git folders (além do CLI).", topic: d8-git-cicd}
+  - {obj: "9.2", text: "Unity Catalog metric views.", topic: d9-dimensional}
+  - {obj: "9.1", text: "Layouts com Iceberg (managed Iceberg tables).", topic: d9-layout}

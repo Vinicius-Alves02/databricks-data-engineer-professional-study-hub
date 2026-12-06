@@ -1,0 +1,259 @@
+- term: ABAC
+  pt: 'Controle de acesso baseado em atributos: políticas (`CREATE POLICY`) que aplicam row filters e column masks com base em governed tags.'
+  domain: 6
+  topics:
+  - d6-abac
+  abbr: Attribute-Based Access Control
+- term: Adaptive Query Execution
+  pt: 'Reotimização do plano do Spark em tempo de execução com estatísticas reais: coalesce de partições, troca de estratégia de join e tratamento de skew.'
+  domain: 5
+  topics:
+  - ref-spark-fundamentals
+  abbr: AQE
+- term: AUTO CDC
+  pt: API declarativa de pipelines Lakeflow para aplicar feeds CDC em streaming tables, com SCD tipo 1 ou 2 e ordenação por `sequence_by`.
+  domain: 1
+  topics:
+  - d1-auto-cdc-scd
+  old: APPLY CHANGES INTO
+- term: Auto Loader
+  pt: Fonte de streaming `cloudFiles` da Databricks para ingestão incremental e idempotente de arquivos em object storage, com inferência e evolução de schema.
+  domain: 2
+  topics:
+  - d2-auto-loader
+- term: Bronze / Silver / Gold
+  pt: 'Camadas da arquitetura medallion: bruto, limpo/conformado e modelado para negócio.'
+  domain: 9
+  topics:
+  - ref-medallion
+  also: medallion
+- term: Change Data Feed
+  pt: Recurso do Delta Lake que registra inserts, updates (pré/pós-imagem) e deletes por commit, para leitura incremental de mudanças.
+  domain: 5
+  topics:
+  - d5-cdf
+  abbr: CDF
+- term: Checkpoint (streaming)
+  pt: Local onde o Structured Streaming guarda offsets e estado para garantir recuperação e processamento exactly-once.
+  domain: 1
+  topics:
+  - d1-streaming-stateful
+- term: Clean Rooms
+  pt: Ambiente seguro para colaboração de dados entre organizações sem expor dados brutos, com notebooks aprovados e tabelas de saída.
+  domain: 2
+  topics:
+  - d2-sharing
+- term: Column mask
+  pt: UDF associada a uma coluna que define o valor exibido conforme quem consulta.
+  domain: 6
+  topics:
+  - d6-abac
+- term: Data classification
+  pt: Recurso do Unity Catalog que identifica colunas sensíveis automaticamente e pode marcá-las com tags.
+  domain: 6
+  topics:
+  - d6-pii-pipelines
+- term: Declarative Automation Bundles
+  pt: Projetos de infraestrutura como código (YAML + fontes) para validar, implantar e executar recursos Databricks por ambiente (targets).
+  domain: 8
+  topics:
+  - d8-bundles-deploy
+  old: Databricks Asset Bundles (DABs)
+- term: Deletion vectors
+  pt: Marcação de linhas excluídas/alteradas sem reescrever o arquivo Parquet; a remoção física ocorre em OPTIMIZE/REORG PURGE.
+  domain: 5
+  topics:
+  - d5-deletion-vectors
+  - d6-purging
+  abbr: DV
+- term: Disk cache
+  pt: Cache local (SSD) dos arquivos Parquet lidos, automático em tipos de instância compatíveis.
+  domain: 5
+  topics:
+  - d5-disk-cache
+  old: Delta cache
+- term: Event log
+  pt: Tabela Delta com eventos de um pipeline Lakeflow (progresso, qualidade, lineage, erros), consultada com `event_log()`.
+  domain: 4
+  topics:
+  - d4-event-logs
+- term: Expectations
+  pt: Regras de qualidade em pipelines declarativos com ações warn, drop ou fail e métricas no event log.
+  domain: 3
+  topics:
+  - d3-expectations
+- term: foreachBatch
+  pt: 'Sink do Structured Streaming que executa uma função arbitrária (ex.: MERGE) sobre cada micro-batch.'
+  domain: 1
+  topics:
+  - d1-streaming-stateful
+  - d2-cdc-incremental
+- term: Git folders
+  pt: Pastas do workspace vinculadas a repositórios Git remotos para desenvolvimento colaborativo.
+  domain: 8
+  topics:
+  - d8-git-cicd
+  old: Repos
+- term: Governed tags
+  pt: Tags definidas na conta com valores permitidos e controle de quem pode atribuí-las; base do ABAC.
+  domain: 7
+  topics:
+  - d7-tags-comments
+  - d6-abac
+- term: Lakeflow Connect
+  pt: Conectores gerenciados para ingestão de SaaS e bancos de dados em streaming tables do UC.
+  domain: 2
+  topics:
+  - d2-lakeflow-connect
+- term: Lakeflow Jobs
+  pt: 'Orquestrador da Databricks: jobs com tasks, dependências, condições, loops, triggers e notificações.'
+  domain: 1
+  topics:
+  - d1-lakeflow-jobs
+  old: Databricks Workflows
+- term: Lakeflow Spark Declarative Pipelines
+  pt: Framework declarativo de pipelines (streaming tables, materialized views, flows, expectations) baseado em Spark Declarative Pipelines.
+  domain: 1
+  topics:
+  - d1-lakeflow-pipelines
+  old: Delta Live Tables (DLT)
+  abbr: SDP
+- term: Lakehouse Federation
+  pt: Consulta a bancos externos via connections e foreign catalogs no UC (query federation) ou federação de catálogos externos (catalog federation).
+  domain: 2
+  topics:
+  - d2-federation
+- term: Liquid Clustering
+  pt: Organização de dados por até 4 chaves, incremental e alterável, que substitui particionamento e Z-ORDER em tabelas novas.
+  domain: 5
+  topics:
+  - d5-layout-clustering
+  - d9-layout
+- term: Materialized view
+  pt: Resultado de query armazenado e atualizado (incrementalmente quando possível) por pipeline/serverless.
+  domain: 1
+  topics:
+  - d1-st-vs-mv
+  - d9-dimensional
+  abbr: MV
+- term: Metric view
+  pt: View do UC definida em YAML com medidas e dimensões, consultada com `MEASURE()`; camada semântica governada.
+  domain: 9
+  topics:
+  - d9-dimensional
+- term: OpenSharing
+  pt: Protocolo aberto da Databricks para compartilhar dados e ativos de IA entre plataformas, com shares, recipients e providers.
+  domain: 2
+  topics:
+  - d2-sharing
+  old: Delta Sharing
+- term: Predictive Optimization
+  pt: Serviço que executa OPTIMIZE, VACUUM e ANALYZE automaticamente em tabelas gerenciadas do UC.
+  domain: 5
+  topics:
+  - d5-managed-po
+  abbr: PO
+- term: Pseudonimização
+  pt: Substituição de identificadores por pseudônimos com reidentificação possível mediante informação guardada à parte.
+  domain: 6
+  topics:
+  - d6-anonymization
+- term: Query Profile
+  pt: Visualização do plano executado de uma query SQL/serverless com métricas por operador.
+  domain: 5
+  topics:
+  - d5-query-profile
+  - d8-troubleshooting
+- term: Repair run
+  pt: Reexecução das tasks falhas (e dependentes) de um run de job, com possíveis overrides de parâmetros.
+  domain: 8
+  topics:
+  - d8-repair-runs
+- term: Row filter
+  pt: UDF booleana associada a uma tabela que decide quais linhas cada usuário vê.
+  domain: 6
+  topics:
+  - d6-abac
+- term: SCD tipo 2
+  pt: Dimensão de alteração lenta que guarda histórico com uma linha por versão e colunas de vigência.
+  domain: 1
+  topics:
+  - d1-auto-cdc-scd
+  - d9-dimensional
+  abbr: Slowly Changing Dimension
+- term: Serverless compute
+  pt: Compute gerenciado pela Databricks para notebooks, jobs, pipelines e SQL, sem configuração de clusters.
+  domain: 1
+  topics:
+  - d1-compute
+- term: Service principal
+  pt: Identidade não humana usada por jobs e automação (CI/CD) com privilégios mínimos.
+  domain: 6
+  topics:
+  - d6-least-privilege
+  - d8-git-cicd
+  abbr: SP
+- term: Skew
+  pt: Distribuição desigual de dados entre partições que faz poucas tasks dominarem o tempo de um stage.
+  domain: 8
+  topics:
+  - ref-spark-fundamentals
+  - d8-troubleshooting
+  also: data skew
+- term: Spill
+  pt: Escrita de dados intermediários em disco quando a memória do executor não basta; sinal de partições grandes demais.
+  domain: 5
+  topics:
+  - d5-query-profile
+  - d8-troubleshooting
+- term: Streaming table
+  pt: Tabela Delta com processamento incremental (append) alimentada por flows de streaming em pipelines.
+  domain: 1
+  topics:
+  - d1-st-vs-mv
+  abbr: ST
+- term: System tables
+  pt: Tabelas `system.*` mantidas pela Databricks com billing, audit, lineage, jobs, compute e queries.
+  domain: 4
+  topics:
+  - d4-system-tables
+- term: Time travel
+  pt: Leitura de versões anteriores de uma tabela Delta por versão ou timestamp.
+  domain: 5
+  topics:
+  - ref-delta-lake
+  - d6-purging
+- term: Transaction log
+  pt: Diretório `_delta_log` com os commits JSON e checkpoints que definem o estado de uma tabela Delta.
+  domain: 5
+  topics:
+  - ref-delta-lake
+  also: _delta_log
+- term: Unity Catalog
+  pt: 'Camada de governança unificada para dados e IA: namespace de três níveis, privilégios, lineage e auditoria.'
+  domain: 6
+  topics:
+  - ref-platform
+  - d6-least-privilege
+  abbr: UC
+- term: VACUUM
+  pt: Comando que remove arquivos não referenciados há mais tempo que a retenção, encerrando o time travel sobre eles.
+  domain: 6
+  topics:
+  - d6-purging
+- term: VARIANT
+  pt: Tipo de dado semiestruturado (JSON) com armazenamento binário eficiente e acesso por caminho.
+  domain: 3
+  topics:
+  - d3-variant
+- term: Watermark
+  pt: Limite de atraso aceito para eventos em streaming, que permite descartar estado antigo em agregações e joins.
+  domain: 1
+  topics:
+  - d1-streaming-stateful
+- term: Z-ORDER
+  pt: Técnica legada de co-localização multidimensional em OPTIMIZE; substituída por Liquid Clustering em tabelas novas.
+  domain: 5
+  topics:
+  - d5-layout-clustering
+  also: ZORDER BY

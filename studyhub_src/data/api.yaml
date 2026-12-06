@@ -1,0 +1,335 @@
+- name: cloudFiles
+  group: Auto Loader
+  scope: Databricks
+  domain: 2
+  purpose: Fonte de streaming para ingestão incremental de arquivos.
+  syntax: spark.readStream.format("cloudFiles").option("cloudFiles.format", fmt)…
+  topic: d2-auto-loader
+  ref: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/
+  ns: pyspark DataStreamReader
+  params:
+  - - cloudFiles.format
+    - json, csv, parquet, avro, orc, text, binaryFile, xml
+  - - cloudFiles.schemaLocation
+    - local para schema inferido e evolução
+  - - cloudFiles.schemaEvolutionMode
+    - addNewColumns (padrão), rescue, failOnNewColumns, none
+  - - cloudFiles.useNotifications / file events
+    - descoberta por notificações em vez de listagem
+  notes: Colunas inesperadas vão para `_rescued_data`. Use com `trigger(availableNow=True)` para execução em lote incremental.
+  example: "(spark.readStream.format(\"cloudFiles\")\n  .option(\"cloudFiles.format\", \"json\")\n  .option(\"cloudFiles.schemaLocation\", \"/Volumes/main/raw/_schemas/orders\")\n  .load(\"/Volumes/main/raw/landing/orders/\"\
+    )\n  .writeStream.option(\"checkpointLocation\", \"/Volumes/main/raw/_chk/orders\")\n  .trigger(availableNow=True).toTable(\"main.bronze.orders\"))"
+  lang: python
+- name: read_files
+  group: Ingestão
+  scope: Databricks
+  domain: 2
+  purpose: Função tabular SQL para ler arquivos (batch, ou streaming com STREAM).
+  syntax: read_files(path [, format => '…', option => value …])
+  topic: d2-formats-sources
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/functions/read_files
+  example: SELECT * FROM read_files('/Volumes/main/raw/landing/orders/', format => 'json');
+  lang: sql
+- name: '@dp.table'
+  group: Pipelines
+  scope: Databricks / Spark Declarative Pipelines
+  domain: 1
+  purpose: Declara uma streaming table (se a consulta é streaming) ou tabela em pipeline Python.
+  syntax: '@dp.table(name=…, comment=…, cluster_by=[…], table_properties={…})'
+  topic: d1-lakeflow-pipelines
+  ref: https://docs.databricks.com/aws/en/ldp/developer/python-ref
+  ns: pyspark.pipelines
+  notes: 'Import atual: `from pyspark import pipelines as dp` (`import dlt` ainda funciona). Use `@dp.materialized_view` para MVs e `@dp.temporary_view` para views temporárias.'
+  example: "from pyspark import pipelines as dp\n\n@dp.table(comment=\"Pedidos brutos\")\ndef bronze_orders():\n    return spark.readStream.format(\"cloudFiles\").option(\"cloudFiles.format\",\"json\").load(\"\
+    /Volumes/main/raw/landing/orders/\")"
+  lang: python
+- name: '@dp.expect / expect_or_drop / expect_or_fail'
+  group: Pipelines
+  scope: Databricks / Spark Declarative Pipelines
+  domain: 3
+  purpose: Regras de qualidade com ação warn (manter), drop (descartar) ou fail (interromper).
+  syntax: '@dp.expect(name, sql_constraint) · @dp.expect_all({…}) · @dp.expect_or_drop(…) · @dp.expect_or_fail(…)'
+  topic: d3-expectations
+  ref: https://docs.databricks.com/aws/en/ldp/expectations
+  ns: pyspark.pipelines
+  notes: 'Métricas no event log em `flow_progress.data_quality.expectations`. Em SQL: `CONSTRAINT nome EXPECT (cond) ON VIOLATION DROP ROW | FAIL UPDATE`.'
+- name: create_auto_cdc_flow
+  group: Pipelines
+  scope: Databricks / Spark Declarative Pipelines
+  domain: 1
+  purpose: Aplica um feed CDC a uma streaming table destino (SCD 1 ou 2).
+  syntax: dp.create_auto_cdc_flow(target, source, keys, sequence_by, apply_as_deletes=…, except_column_list=…, stored_as_scd_type=1|2)
+  topic: d1-auto-cdc-scd
+  ref: https://docs.databricks.com/aws/en/ldp/cdc
+  ns: pyspark.pipelines
+  notes: 'Substitui `apply_changes`. Em SQL: `CREATE FLOW … AS AUTO CDC INTO …`. SCD2 adiciona `__START_AT`/`__END_AT`.'
+  example: "dp.create_streaming_table(\"silver_customers\")\ndp.create_auto_cdc_flow(\n    target=\"silver_customers\", source=\"cdc_customers\",\n    keys=[\"customer_id\"], sequence_by=\"seq\",\n    apply_as_deletes=\"\
+    op = 'DELETE'\", except_column_list=[\"op\",\"seq\"],\n    stored_as_scd_type=2)"
+  lang: python
+- name: MERGE INTO
+  group: Delta Lake DML
+  scope: Delta Lake
+  domain: 1
+  purpose: Upsert/delete condicional de uma origem em uma tabela Delta.
+  syntax: MERGE INTO t USING s ON cond WHEN MATCHED [AND …] THEN UPDATE|DELETE WHEN NOT MATCHED THEN INSERT WHEN NOT MATCHED BY SOURCE THEN …
+  topic: ref-delta-lake
+  ref: https://docs.databricks.com/aws/en/delta/merge
+  notes: 'Use `WITH SCHEMA EVOLUTION` para evoluir schema. Origem com chaves duplicadas causa erro: deduplique antes.'
+- name: OPTIMIZE
+  group: Delta Lake manutenção
+  scope: Delta Lake / Databricks
+  domain: 5
+  purpose: Compacta arquivos pequenos e aplica clustering incremental.
+  syntax: OPTIMIZE table [WHERE pred] [ZORDER BY (cols)] | OPTIMIZE table FULL
+  topic: d5-layout-clustering
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize
+  notes: '`FULL` reclusteriza tudo (DBR 16.0+). ZORDER não se aplica a tabelas com Liquid Clustering.'
+- name: VACUUM
+  group: Delta Lake manutenção
+  scope: Delta Lake
+  domain: 6
+  purpose: Remove arquivos não referenciados mais antigos que a retenção.
+  syntax: VACUUM table [RETAIN n HOURS] [DRY RUN]
+  topic: d6-purging
+  ref: https://docs.databricks.com/aws/en/delta/vacuum
+  notes: Retenção padrão 7 dias (`delta.deletedFileRetentionDuration`). Após VACUUM, não há time travel para versões cujos arquivos foram removidos.
+- name: REORG TABLE … APPLY (PURGE)
+  group: Delta Lake manutenção
+  scope: Delta Lake / Databricks
+  domain: 6
+  purpose: Reescreve arquivos para materializar exclusões marcadas por deletion vectors e colunas removidas.
+  syntax: REORG TABLE table [WHERE pred] APPLY (PURGE)
+  topic: d5-deletion-vectors
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/delta-reorg-table
+- name: CLUSTER BY
+  group: Layout
+  scope: Delta Lake / Databricks
+  domain: 9
+  purpose: Define chaves de Liquid Clustering (até 4) ou clustering automático.
+  syntax: CREATE TABLE … CLUSTER BY (c1, c2) | CLUSTER BY AUTO · ALTER TABLE … CLUSTER BY (…) | NONE
+  topic: d9-layout
+  ref: https://docs.databricks.com/aws/en/delta/clustering
+  notes: '`AUTO` exige tabela gerenciada do UC com Predictive Optimization. Incompatível com PARTITIONED BY e ZORDER.'
+- name: table_changes
+  group: Change Data Feed
+  scope: Delta Lake / Databricks
+  domain: 5
+  purpose: Lê o change data feed de uma tabela em SQL.
+  syntax: table_changes(table, start [, end])
+  topic: d5-cdf
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/functions/table_changes
+  returns: Linhas com `_change_type`, `_commit_version`, `_commit_timestamp`.
+  example: SELECT * FROM table_changes('main.crm.customers', 5) WHERE _change_type <> 'update_preimage';
+  lang: sql
+- name: readChangeFeed
+  group: Change Data Feed
+  scope: Delta Lake
+  domain: 5
+  purpose: Opção de leitura (batch/streaming) para consumir o CDF.
+  syntax: spark.read[Stream].option("readChangeFeed","true").option("startingVersion", v).table(t)
+  topic: d5-cdf
+  ref: https://docs.databricks.com/aws/en/delta/delta-change-data-feed
+  ns: pyspark DataFrameReader
+- name: DESCRIBE HISTORY
+  group: Delta Lake metadados
+  scope: Delta Lake
+  domain: 5
+  purpose: Lista commits da tabela (versão, operação, métricas).
+  syntax: DESCRIBE HISTORY table [LIMIT n]
+  topic: ref-delta-lake
+  ref: https://docs.databricks.com/aws/en/delta/history
+- name: RESTORE
+  group: Delta Lake metadados
+  scope: Delta Lake
+  domain: 5
+  purpose: Restaura a tabela a uma versão/timestamp anterior (cria novo commit).
+  syntax: RESTORE TABLE t TO VERSION AS OF v | TIMESTAMP AS OF ts
+  topic: ref-delta-lake
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/delta-restore
+- name: event_log
+  group: Observabilidade
+  scope: Databricks
+  domain: 4
+  purpose: Função tabular que retorna o event log de um pipeline.
+  syntax: event_log('<pipeline-id>') | event_log(TABLE(catalog.schema.tabela))
+  topic: d4-event-logs
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/functions/event_log
+  notes: Acesso padrão restrito ao run-as do pipeline; publique o event log no UC para compartilhar.
+- name: ai_query
+  group: AI Functions
+  scope: Databricks
+  domain: 3
+  purpose: Invoca um endpoint de Model Serving (LLM ou modelo) por linha.
+  syntax: ai_query(endpoint, request [, returnType => …, responseFormat => …, failOnError => true|false, modelParameters => named_struct(…)])
+  topic: d3-ai-functions
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query
+  returns: Resposta do modelo, ou struct `{response, errorMessage}` com `failOnError => false`.
+  compat: DBR 15.4 LTS+ ou SQL warehouse; prefira batch inference em serverless.
+- name: ai_mask
+  group: AI Functions
+  scope: Databricks
+  domain: 6
+  purpose: 'Mascara entidades informadas (ex.: nome, e-mail, telefone) em texto livre.'
+  syntax: ai_mask(content [, classifiers ARRAY<STRING>] [, options => map('version','2.0')])
+  notes: 'Classificadores como `NAME`, `EMAIL_ADDRESS`; omitido = conjunto padrão (18). DBR 15.4 LTS+; não disponível em DBSQL Classic.'
+  topic: d6-pii-pipelines
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_mask
+- name: variant_get / parse_json
+  group: Semiestruturados
+  scope: Databricks / Apache Spark 4
+  domain: 3
+  purpose: Converte JSON para VARIANT e extrai campos com tipo.
+  syntax: parse_json(str) · variant_get(v, '$.path', 'type') · v:path::type
+  topic: d3-variant
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/functions/variant_get
+  compat: DBR 15.4+. VARIANT não pode ser chave de clustering, nem usado em GROUP BY/ORDER BY.
+  example: 'SELECT v:customer.id::bigint AS id, variant_get(v, ''$.items[0].sku'', ''string'') AS sku
+
+    FROM (SELECT parse_json(raw) AS v FROM main.bronze.events_raw);'
+  lang: sql
+- name: CREATE POLICY
+  group: Governança
+  scope: Unity Catalog
+  domain: 6
+  purpose: Cria política ABAC de row filter ou column mask por governed tags.
+  syntax: CREATE POLICY nome ON CATALOG|SCHEMA|TABLE obj ROW FILTER fn | COLUMN MASK fn TO principais [EXCEPT …] FOR TABLES [WHEN cond] MATCH COLUMNS has_tag_value(k,v) AS a … ON COLUMN a | USING COLUMNS
+    (a)
+  topic: d6-abac
+  ref: https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policies
+  compat: Serverless ou DBR 16.4+.
+- name: SET ROW FILTER / SET MASK
+  group: Governança
+  scope: Unity Catalog
+  domain: 6
+  purpose: Associa row filter a tabela ou column mask a coluna.
+  syntax: ALTER TABLE t SET ROW FILTER fn ON (cols) · ALTER TABLE t ALTER COLUMN c SET MASK fn
+  topic: d6-abac
+  ref: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
+- name: GRANT / REVOKE
+  group: Governança
+  scope: Unity Catalog
+  domain: 6
+  purpose: Concede ou revoga privilégios em objetos securables.
+  syntax: GRANT privilégio ON tipo objeto TO principal · REVOKE … FROM …
+  topic: d6-least-privilege
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/security-grant
+  example: 'GRANT USE CATALOG ON CATALOG main TO `bi_readers`;
+
+    GRANT USE SCHEMA ON SCHEMA main.sales TO `bi_readers`;
+
+    GRANT SELECT ON SCHEMA main.sales TO `bi_readers`;'
+  lang: sql
+- name: SET TAGS
+  group: Governança
+  scope: Unity Catalog
+  domain: 7
+  purpose: Atribui tags a catálogos, schemas, tabelas, colunas e volumes.
+  syntax: ALTER <objeto> SET TAGS ('k' = 'v', …) · UNSET TAGS ('k')
+  topic: d7-tags-comments
+  ref: https://docs.databricks.com/aws/en/database-objects/tags
+- name: COMMENT ON
+  group: Governança
+  scope: Unity Catalog
+  domain: 7
+  purpose: Define descrição de objeto para descoberta.
+  syntax: COMMENT ON CATALOG|SCHEMA|TABLE|VOLUME obj IS 'texto'
+  topic: d7-tags-comments
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-comment
+- name: is_account_group_member
+  group: Governança
+  scope: Unity Catalog
+  domain: 6
+  purpose: Retorna se o usuário atual pertence a um grupo da conta; usado em filtros e máscaras.
+  syntax: is_account_group_member('grupo')
+  topic: d6-abac
+  ref: https://docs.databricks.com/aws/en/sql/language-manual/functions/is_account_group_member
+- name: CREATE MATERIALIZED VIEW
+  group: Tabelas declarativas
+  scope: Databricks
+  domain: 9
+  purpose: Cria MV atualizada por serverless/pipeline.
+  syntax: CREATE [OR REPLACE] MATERIALIZED VIEW mv [SCHEDULE EVERY n HOUR|DAY | TRIGGER ON UPDATE] AS query
+  topic: d1-st-vs-mv
+  ref: https://docs.databricks.com/aws/en/views/materialized
+  notes: 'Refresh incremental só em serverless; política de refresh: AUTO, INCREMENTAL, INCREMENTAL STRICT, FULL.'
+- name: CREATE VIEW … WITH METRICS
+  group: Semântica
+  scope: Unity Catalog
+  domain: 9
+  purpose: Cria metric view em YAML com medidas e dimensões.
+  syntax: 'CREATE VIEW v WITH METRICS LANGUAGE YAML AS $$ version: 1.1 … $$ · SELECT dim, MEASURE(m) FROM v GROUP BY ALL'
+  topic: d9-dimensional
+  ref: https://docs.databricks.com/aws/en/metric-views/
+- name: databricks bundle
+  group: CLI
+  scope: Databricks CLI
+  domain: 8
+  purpose: Ciclo de vida de Declarative Automation Bundles.
+  syntax: databricks bundle init | validate | deploy | run | summary | destroy | generate | deployment bind  [-t target]
+  topic: d8-bundles-deploy
+  ref: https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands
+  example: 'databricks bundle validate -t prod
+
+    databricks bundle deploy -t prod
+
+    databricks bundle run -t prod orders_daily'
+  lang: bash
+- name: jobs runs/repair
+  group: Jobs API
+  scope: Databricks REST
+  domain: 8
+  purpose: Reexecuta tasks falhas e dependentes de um run, com overrides de parâmetros.
+  syntax: POST /api/2.2/jobs/runs/repair {run_id, rerun_tasks | rerun_all_failed_tasks, rerun_dependent_tasks, job_parameters}
+  topic: d8-repair-runs
+  ref: https://docs.databricks.com/api/workspace/jobs/repairrun
+- name: jobs runs/list · runs/get
+  group: Jobs API
+  scope: Databricks REST
+  domain: 4
+  purpose: Lista e detalha runs para monitoração.
+  syntax: GET /api/2.2/jobs/runs/list?job_id=…&completed_only=true · GET /api/2.2/jobs/runs/get?run_id=…
+  topic: d4-api-monitoring
+  ref: https://docs.databricks.com/api/workspace/jobs
+- name: dbutils.jobs.taskValues
+  group: Jobs
+  scope: Databricks
+  domain: 1
+  purpose: Passa valores entre tasks de um job.
+  syntax: dbutils.jobs.taskValues.set(key, value) · dbutils.jobs.taskValues.get(taskKey, key, default=…, debugValue=…)
+  topic: d1-lakeflow-jobs
+  ref: https://docs.databricks.com/aws/en/jobs/task-values
+  notes: 'Referência dinâmica: `{{tasks.<task>.values.<key>}}`.'
+- name: system.billing.usage
+  group: System tables
+  scope: Databricks
+  domain: 4
+  purpose: Consumo (DBUs) por SKU, workspace, recurso e tags.
+  syntax: SELECT … FROM system.billing.usage
+  topic: d4-system-tables
+  ref: https://docs.databricks.com/aws/en/admin/system-tables/billing
+  notes: 'Combine com `system.billing.list_prices` para custo estimado. Retenção: ver tabela no tópico de system tables.'
+- name: system.lakeflow.job_run_timeline
+  group: System tables
+  scope: Databricks
+  domain: 4
+  purpose: Histórico de runs de jobs (e `job_task_run_timeline` por task).
+  syntax: SELECT … FROM system.lakeflow.job_run_timeline
+  topic: d4-system-tables
+  ref: https://docs.databricks.com/aws/en/admin/system-tables/jobs
+- name: system.query.history
+  group: System tables
+  scope: Databricks
+  domain: 4
+  purpose: Histórico de queries em SQL warehouses e serverless.
+  syntax: SELECT … FROM system.query.history
+  topic: d4-system-tables
+  ref: https://docs.databricks.com/aws/en/admin/system-tables/query-history
+- name: assertDataFrameEqual
+  group: Testes
+  scope: Apache Spark
+  domain: 1
+  purpose: Compara DataFrames (schema e linhas) em testes.
+  syntax: from pyspark.testing import assertDataFrameEqual; assertDataFrameEqual(actual, expected)
+  topic: d1-testing
+  ref: https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.testing.assertDataFrameEqual.html
+  ns: pyspark.testing

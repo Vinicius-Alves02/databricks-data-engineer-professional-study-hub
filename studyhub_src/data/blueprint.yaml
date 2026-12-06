@@ -1,0 +1,138 @@
+# EXAM_BLUEPRINT — fonte: Exam Guide oficial publicado em 9 out. 2026 (consultado em 06/12/2026).
+# Os textos dos objetivos são paráfrases em português (não transcrições literais do PDF).
+# A numeração X.Y é do Study Hub e segue a ordem dos bullets do PDF.
+app_version: "1.0.0"
+exam:
+  name: "Databricks Certified Data Engineer Professional"
+  guide_date: "2026-10-09"
+  guide_label: "Exam Guide — 9 de outubro de 2026"
+  guide_url: "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-9-Oct-2026.pdf"
+  page_url: "https://www.databricks.com/learn/certification/data-engineer-professional"
+  checked: "2026-12-06"
+  format:
+    - ["Questões pontuadas", "60, múltipla escolha (podem existir questões não pontuadas, sem identificação)"]
+    - ["Tempo", "120 minutos"]
+    - ["Idioma (PDF)", "Inglês — existe guia traduzido (PT, nov. 2026); confirme idiomas disponíveis no portal de inscrição"]
+    - ["Taxa", "USD 200 + impostos"]
+    - ["Aplicação", "Online com supervisão ou centro de testes"]
+    - ["Materiais de consulta", "Nenhum"]
+    - ["Pré-requisito formal", "Nenhum (recomendado ~1 ano de experiência prática)"]
+    - ["Validade", "2 anos"]
+domains:
+  - id: 1
+    name: "Developing Code for Data Processing using Python and SQL"
+    short: "Developing Code"
+    pt: "Desenvolvimento de código para processamento de dados com Python e SQL"
+    weight: 23
+    priority: "Crítica"
+    color: "#e5533d"
+    objectives:
+      - {id: "1.1", pt: "Estruturar projetos Python para Declarative Automation Bundles, favorecendo modularidade e CI/CD."}
+      - {id: "1.2", pt: "Diagnosticar falhas de instalação/dependência de bibliotecas externas em serverless, pipelines e recursos implantados por bundle."}
+      - {id: "1.3", pt: "Desenvolver UDFs em Pandas, Python e SQL, incluindo funções registradas no Unity Catalog."}
+      - {id: "1.4", pt: "Construir pipelines de streaming de produção com Lakeflow Pipelines e Auto Loader."}
+      - {id: "1.5", pt: "Automatizar ETL com Lakeflow Jobs via UI, REST API e CLI."}
+      - {id: "1.6", pt: "Escolher entre streaming table e materialized view considerando latência, custo e necessidade de refresh."}
+      - {id: "1.7", pt: "Implementar CDC com as AUTO CDC APIs, incluindo SCD Type 1 e Type 2."}
+      - {id: "1.8", pt: "Escolher entre Structured Streaming e Declarative Pipelines para ETL escalável."}
+      - {id: "1.9", pt: "Construir Lakeflow Jobs com condições If/Else e laços For Each."}
+      - {id: "1.10", pt: "Escolher configuração de compute e dependências: serverless, tasks de alta memória e auto-optimization."}
+      - {id: "1.11", pt: "Escrever testes unitários e de integração para verificar a correção de DataFrames."}
+      - {id: "1.12", pt: "Aplicar semântica de streaming com estado: watermarks, output modes, foreachBatch e checkpoints."}
+  - id: 2
+    name: "Data Ingestion & Acquisition"
+    short: "Ingestion"
+    pt: "Ingestão e aquisição de dados"
+    weight: 12
+    priority: "Muito alta"
+    color: "#f08c2e"
+    objectives:
+      - {id: "2.1", pt: "Ingerir múltiplos formatos e fontes (Delta, Parquet, JSON, Iceberg, CSV, binário), de message buses e cloud storage."}
+      - {id: "2.2", pt: "Configurar pipelines CDC incrementais com destino Delta ou Iceberg."}
+      - {id: "2.3", pt: "Configurar ingestão CDC de SQL Server, MySQL e PostgreSQL com Lakeflow Connect."}
+      - {id: "2.4", pt: "Implementar OpenSharing (Databricks-to-Databricks e Databricks-to-Open) e Clean Rooms."}
+      - {id: "2.5", pt: "Configurar Lakehouse Federation com governança e credenciais no nível da conexão."}
+  - id: 3
+    name: "Data Manipulation"
+    short: "Manipulation"
+    pt: "Manipulação de dados"
+    weight: 12
+    priority: "Muito alta"
+    color: "#d9a400"
+    objectives:
+      - {id: "3.1", pt: "Aplicar window functions, joins e agregações em Spark SQL e PySpark."}
+      - {id: "3.2", pt: "Modelar e consultar dados semiestruturados com o tipo VARIANT."}
+      - {id: "3.3", pt: "Usar AI Functions (ex.: ai_query) dentro de pipelines."}
+      - {id: "3.4", pt: "Aplicar expectations de qualidade para colocar em quarentena, descartar ou falhar registros inválidos."}
+  - id: 4
+    name: "Monitoring and Alerting"
+    short: "Monitoring"
+    pt: "Monitoramento e alertas"
+    weight: 10
+    priority: "Alta"
+    color: "#3aa76d"
+    objectives:
+      - {id: "4.1", pt: "Usar system tables para custo, auditoria e monitoramento de workloads."}
+      - {id: "4.2", pt: "Usar REST API, CLI e SDK para monitorar jobs e pipelines."}
+      - {id: "4.3", pt: "Usar o event log de pipelines para monitorar saúde e qualidade de dados."}
+      - {id: "4.4", pt: "Usar alertas (métricas, qualidade, custo, saúde de queries, segurança, AI agents e branching de jobs)."}
+      - {id: "4.5", pt: "Usar a UI e a API de Lakeflow Jobs para monitorar status e performance."}
+  - id: 5
+    name: "Cost & Performance Optimization"
+    short: "Cost & Performance"
+    pt: "Otimização de custo e performance"
+    weight: 15
+    priority: "Crítica"
+    color: "#2f80ed"
+    objectives:
+      - {id: "5.1", pt: "Explicar como managed tables, Predictive Optimization e Liquid Clustering reduzem esforço de manutenção."}
+      - {id: "5.2", pt: "Escolher a técnica de otimização Delta adequada a um padrão de acesso."}
+      - {id: "5.3", pt: "Explicar como o disk cache (Delta cache) acelera leituras repetidas."}
+      - {id: "5.4", pt: "Usar Change Data Feed para processamento incremental em nível de linha."}
+      - {id: "5.5", pt: "Usar o Query Profile para identificar gargalos."}
+      - {id: "5.6", pt: "Comparar Liquid Clustering com particionamento e ZORDER."}
+  - id: 6
+    name: "Ensuring Data Security and Compliance"
+    short: "Security"
+    pt: "Segurança e conformidade"
+    weight: 8
+    priority: "Alta"
+    color: "#8e5bd6"
+    objectives:
+      - {id: "6.1", pt: "Aplicar ACLs de menor privilégio a objetos do Unity Catalog e do workspace."}
+      - {id: "6.2", pt: "Aplicar políticas ABAC com governed tags para row filters e column masks."}
+      - {id: "6.3", pt: "Aplicar métodos de anonimização e pseudonimização."}
+      - {id: "6.4", pt: "Construir pipelines conformes que detectam e mascaram PII em batch e streaming."}
+      - {id: "6.5", pt: "Implementar expurgo de dados para políticas de retenção e exclusão."}
+  - id: 7
+    name: "Data Governance"
+    short: "Governance"
+    pt: "Governança de dados"
+    weight: 5
+    priority: "Média"
+    color: "#c04f96"
+    objectives:
+      - {id: "7.1", pt: "Usar tags e comentários do Unity Catalog para descoberta (discoverability)."}
+      - {id: "7.2", pt: "Entender a herança de permissões no Unity Catalog."}
+  - id: 8
+    name: "Debugging and Deploying"
+    short: "Debug & Deploy"
+    pt: "Depuração e implantação"
+    weight: 10
+    priority: "Alta"
+    color: "#1f9eaa"
+    objectives:
+      - {id: "8.1", pt: "Usar Spark UI, logs, system tables e Query Profile para troubleshooting."}
+      - {id: "8.2", pt: "Reparar execuções de jobs com falha e aplicar overrides de parâmetros."}
+      - {id: "8.3", pt: "Implantar recursos com Declarative Automation Bundles."}
+      - {id: "8.4", pt: "Configurar CI/CD baseado em Git com Git folders."}
+  - id: 9
+    name: "Data Modeling"
+    short: "Modeling"
+    pt: "Modelagem de dados"
+    weight: 5
+    priority: "Média"
+    color: "#6b7a8f"
+    objectives:
+      - {id: "9.1", pt: "Projetar layouts escaláveis de tabelas Delta/Iceberg com particionamento, clustering e compactação."}
+      - {id: "9.2", pt: "Projetar modelos dimensionais com materialized views e Unity Catalog metric views."}

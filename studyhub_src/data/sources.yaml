@@ -1,0 +1,37 @@
+groups:
+  - title: "Certificação (autoridade de escopo)"
+    items:
+      - {title: "Exam Guide — 9 out. 2026 (PDF, vigente)", url: "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-9-Oct-2026.pdf", checked: "2026-12-06"}
+      - {title: "Exam Guide — versão traduzida PT (nov. 2026)", url: "https://www.databricks.com/br/sites/default/files/2026-11/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-Oct-2026_PT.pdf", note: "tradução; em divergência prevalece o PDF em inglês", checked: "2026-12-06"}
+      - {title: "Página oficial da certificação", url: "https://www.databricks.com/learn/certification/data-engineer-professional", checked: "2026-12-06"}
+  - title: "Documentação Databricks"
+    items:
+      - {title: "Documentação Databricks (AWS)", url: "https://docs.databricks.com/aws/en/"}
+      - {title: "Lakeflow pipelines (Spark Declarative Pipelines)", url: "https://docs.databricks.com/aws/en/ldp/", checked: "2026-12-06"}
+      - {title: "AUTO CDC APIs", url: "https://docs.databricks.com/aws/en/ldp/cdc", checked: "2026-12-06"}
+      - {title: "Expectations", url: "https://docs.databricks.com/aws/en/ldp/expectations", checked: "2026-12-06"}
+      - {title: "Lakeflow Jobs", url: "https://docs.databricks.com/aws/en/jobs/"}
+      - {title: "Auto Loader", url: "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/"}
+      - {title: "Lakeflow Connect", url: "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/"}
+      - {title: "Delta Lake na Databricks", url: "https://docs.databricks.com/aws/en/delta/"}
+      - {title: "Liquid clustering", url: "https://docs.databricks.com/aws/en/delta/clustering", checked: "2026-12-06"}
+      - {title: "Automatic liquid clustering", url: "https://docs.databricks.com/aws/en/tables/automatic-liquid-clustering", checked: "2026-12-06"}
+      - {title: "Unity Catalog", url: "https://docs.databricks.com/aws/en/data-governance/unity-catalog/"}
+      - {title: "ABAC", url: "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/", checked: "2026-12-06"}
+      - {title: "CREATE POLICY (SQL reference)", url: "https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-create-policy", checked: "2026-12-06"}
+      - {title: "System tables", url: "https://docs.databricks.com/aws/en/admin/system-tables/", checked: "2026-12-06"}
+      - {title: "OpenSharing", url: "https://docs.databricks.com/aws/en/opensharing/", checked: "2026-12-06"}
+      - {title: "Lakehouse Federation", url: "https://docs.databricks.com/aws/en/query-federation/"}
+      - {title: "Declarative Automation Bundles", url: "https://docs.databricks.com/aws/en/dev-tools/bundles/", checked: "2026-12-06"}
+      - {title: "Databricks CLI", url: "https://docs.databricks.com/aws/en/dev-tools/cli/"}
+      - {title: "Metric views", url: "https://docs.databricks.com/aws/en/metric-views/", checked: "2026-12-06"}
+  - title: "Apache Spark e Delta Lake (open source)"
+    items:
+      - {title: "Apache Spark — documentação", url: "https://spark.apache.org/docs/latest/"}
+      - {title: "PySpark API", url: "https://spark.apache.org/docs/latest/api/python/"}
+      - {title: "Spark SQL Guide", url: "https://spark.apache.org/docs/latest/sql-programming-guide.html"}
+      - {title: "Structured Streaming Guide", url: "https://spark.apache.org/docs/latest/streaming/index.html"}
+      - {title: "Delta Lake — documentação", url: "https://docs.delta.io/latest/"}
+  - title: "Trilha complementar"
+    items:
+      - {title: "Curso Udemy — Databricks Certified Data Engineer Professional", url: "https://www.udemy.com/course/databricks-certified-data-engineer-professional/", note: "organização didática e simulados; não substitui a documentação"}
