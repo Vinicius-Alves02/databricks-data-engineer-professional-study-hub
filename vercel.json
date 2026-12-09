@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/databricks_data_engineer_professional_study_hub.html"
+    }
+  ]
+}
